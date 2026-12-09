@@ -1,4 +1,6 @@
-# @thespeakup/mcp-cli
+# SpeakUp — speaker booking
+
+npm package: `@thespeakup/mcp-cli`. Hosted server: `https://mcp.speak-up.pro/mcp` (OAuth). Guide: https://speak-up.pro/en/mcp
 
 Static-token [Model Context Protocol](https://modelcontextprotocol.io/) transport proxy for SpeakUp.
 

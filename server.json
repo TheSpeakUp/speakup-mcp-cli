@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TheSpeakUp/speakup",
+  "title": "SpeakUp — speaker booking",
+  "description": "Find and book speakers, podcast guests and expert sources inside Claude, ChatGPT and AI assistants",
+  "websiteUrl": "https://speak-up.pro/en/mcp",
+  "repository": {
+    "url": "https://github.com/TheSpeakUp/speakup-mcp-cli",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.speak-up.pro/mcp"
+    }
+  ]
+}
