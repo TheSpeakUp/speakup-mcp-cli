@@ -1,14 +1,45 @@
 # SpeakUp — speaker booking
 
-npm package: `@thespeakup/mcp-cli`. Hosted server: `https://mcp.speak-up.pro/mcp` (OAuth). Guide: https://speak-up.pro/en/mcp
+Find and book speakers, podcast guests and expert sources from Claude, ChatGPT,
+Cursor and any other [Model Context Protocol](https://modelcontextprotocol.io/) client.
 
-Static-token [Model Context Protocol](https://modelcontextprotocol.io/) transport proxy for SpeakUp.
+Guide: <https://speak-up.pro/en/mcp>. MCP access is included in the SpeakUp
+organizer **Business** and **Scale** plans.
 
-Lets Claude Desktop, Claude Code, Cursor, and any other MCP client connect to
-`mcp.speak-up.pro` without going through the OAuth flow that
-[`mcp-remote`](https://www.npmjs.com/package/mcp-remote) ships by default.
+## Hosted server (recommended)
 
-## Why this exists
+|           |                                                        |
+| --------- | ------------------------------------------------------ |
+| Endpoint  | `https://mcp.speak-up.pro/mcp`                         |
+| Transport | Streamable HTTP                                        |
+| Auth      | OAuth (sign in with your SpeakUp account)              |
+| Registry  | `io.github.TheSpeakUp/speakup` (Official MCP Registry) |
+
+Nothing to install. Add the endpoint as a remote / custom connector and sign in
+when your client opens the SpeakUp consent page.
+
+- **Claude (web, desktop):** Settings → Connectors → Add custom connector →
+  `https://mcp.speak-up.pro/mcp`.
+- **Claude Code:**
+
+  ```bash
+  claude mcp add --transport http speakup https://mcp.speak-up.pro/mcp
+  ```
+
+- **Cursor** (`~/.cursor/mcp.json`):
+
+  ```json
+  { "mcpServers": { "speakup": { "url": "https://mcp.speak-up.pro/mcp" } } }
+  ```
+
+## Alternative: static-token proxy (`@thespeakup/mcp-cli`)
+
+This repository also ships `@thespeakup/mcp-cli`, a small stdio proxy for
+clients that cannot complete the OAuth flow. It connects to the same hosted
+server (`mcp.speak-up.pro`) with a long-lived personal access token instead of
+OAuth.
+
+### Why the proxy exists
 
 The MCP protocol requires the client to receive a response to its `initialize`
 JSON-RPC call within 60 seconds of attach. `mcp-remote`'s OAuth flow (open
@@ -22,7 +53,7 @@ Claude Desktop config under `env`, and the proxy sends it as a static
 `Authorization: Bearer …` header on every outbound request — so `initialize`
 returns immediately.
 
-## Install
+### Install
 
 You don't need to install it. Claude Desktop will fetch it via `npx` on first
 run. If you'd rather pin it locally:
@@ -34,14 +65,14 @@ npm install -g @thespeakup/mcp-cli
 Requires Node ≥18.17. Claude Desktop bundles its own Node runtime, so this is
 usually a no-op for desktop users.
 
-## Get a token
+### Get a token
 
 1. Visit <https://app.speak-up.pro/settings/mcp>.
 2. Click **Generate token**.
 3. Copy the `sk_speakup_…` string. It's shown **once** — store it like any
    password.
 
-## Claude Desktop config
+### Claude Desktop config
 
 Edit `~/Library/Application Support/Claude/claude_desktop_config.json`
 (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows) and add:
@@ -63,14 +94,14 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`
 Restart Claude Desktop. The **speakup** server should appear in the MCP picker
 within ~5 seconds, with the full tool catalog listed.
 
-### Claude Code
+#### Claude Code
 
 ```bash
 claude mcp add speakup -- npx -y @thespeakup/mcp-cli@latest \
   -e SPEAKUP_MCP_TOKEN=sk_speakup_xxx
 ```
 
-### Cursor
+#### Cursor
 
 In `~/.cursor/mcp.json` use the same shape as Claude Desktop above.
 
