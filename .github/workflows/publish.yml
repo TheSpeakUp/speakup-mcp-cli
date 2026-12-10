@@ -60,9 +60,7 @@ jobs:
         if: |
           startsWith(github.ref, 'refs/tags/v') ||
           (github.event_name == 'workflow_dispatch' && inputs.dry_run == 'false')
-        # Trusted publisher (npmjs.com package settings → GitHub Actions,
-        # workflow publish.yml, environment npm-publish) is used first via OIDC;
-        # NPM_TOKEN is only a fallback until that is configured.
+        # Auth is npm trusted publishing (OIDC) only: npmjs.com package settings →
+        # Trusted Publisher → GitHub Actions, workflow publish.yml, environment
+        # npm-publish. No NPM_TOKEN secret is used.
         run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
