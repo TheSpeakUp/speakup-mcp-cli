@@ -5,7 +5,7 @@ npm package: `@thespeakup/mcp-cli`. Hosted server: `https://mcp.speak-up.pro/mcp
 Static-token [Model Context Protocol](https://modelcontextprotocol.io/) transport proxy for SpeakUp.
 
 Lets Claude Desktop, Claude Code, Cursor, and any other MCP client connect to
-`api.speak-up.pro` without going through the OAuth flow that
+`mcp.speak-up.pro` without going through the OAuth flow that
 [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) ships by default.
 
 ## Why this exists
@@ -76,12 +76,12 @@ In `~/.cursor/mcp.json` use the same shape as Claude Desktop above.
 
 ## Environment
 
-| Variable                  | Required | Default                                      | Notes                                                 |
-| ------------------------- | -------- | -------------------------------------------- | ----------------------------------------------------- |
-| `SPEAKUP_MCP_TOKEN`       | yes      | —                                            | PAT from the SpeakUp web UI.                          |
-| `SPEAKUP_MCP_URL`         | no       | `https://api.speak-up.pro/v2/mcp/transport/` | Override for staging or local dev.                    |
-| `SPEAKUP_MCP_SERVER_NAME` | no       | `speakup`                                    | Reserved for future use; safe to ignore.              |
-| `SPEAKUP_MCP_DEBUG`       | no       | unset                                        | Set to `1` to log JSON-RPC payload previews (masked). |
+| Variable                  | Required | Default                        | Notes                                                 |
+| ------------------------- | -------- | ------------------------------ | ----------------------------------------------------- |
+| `SPEAKUP_MCP_TOKEN`       | yes      | —                              | PAT from the SpeakUp web UI.                          |
+| `SPEAKUP_MCP_URL`         | no       | `https://mcp.speak-up.pro/mcp` | Override for staging or local dev.                    |
+| `SPEAKUP_MCP_SERVER_NAME` | no       | `speakup`                      | Reserved for future use; safe to ignore.              |
+| `SPEAKUP_MCP_DEBUG`       | no       | unset                          | Set to `1` to log JSON-RPC payload previews (masked). |
 
 The token is **never** written to disk by this proxy and **never** appears in
 logs unmasked. Token-like strings in error messages are redacted to
