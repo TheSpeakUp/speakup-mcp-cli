@@ -5,7 +5,7 @@ export interface ProxyConfig {
   debug: boolean;
 }
 
-export const DEFAULT_URL = 'https://api.speak-up.pro/v2/mcp/transport/';
+export const DEFAULT_URL = 'https://mcp.speak-up.pro/mcp';
 
 // Backend (`speak_up_backend` PR #879): plaintext = "sk_speakup_" + secrets.token_urlsafe(24)
 // → 11-char fixed prefix + 32-char base64url body = 43 chars total.
